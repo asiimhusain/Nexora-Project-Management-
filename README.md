@@ -36,7 +36,11 @@ No local Python, Node.js, or PostgreSQL installation is needed for the container
 
    ```powershell
    Copy-Item .env.example .env
-   python -c "import secrets; print(secrets.token_urlsafe(48))"
+   $bytes = New-Object byte[] 48
+   $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+   $rng.GetBytes($bytes)
+   [Convert]::ToBase64String($bytes)
+   $rng.Dispose()
    ```
 
    Put the generated value into `JWT_SECRET_KEY` in `.env`. Use a unique URL-safe database password (letters/numbers) because Compose places it in the SQLAlchemy URL.

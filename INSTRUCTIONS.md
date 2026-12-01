@@ -10,7 +10,11 @@
 2. Generate a signing key and set it as `JWT_SECRET_KEY` in `.env`:
 
    ```powershell
-   python -c "import secrets; print(secrets.token_urlsafe(48))"
+   $bytes = New-Object byte[] 48
+   $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+   $rng.GetBytes($bytes)
+   [Convert]::ToBase64String($bytes)
+   $rng.Dispose()
    ```
 3. Start all containers:
 
