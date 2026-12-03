@@ -5,7 +5,23 @@ from sqlalchemy import engine_from_config, pool
 
 from app.core.config import settings
 from app.db.base import Base
-from app.models import AuthSession, Project, ProjectMember, Task, User
+from app.models import (
+    AuthSession,
+    Notification,
+    Project,
+    ProjectActivity,
+    ProjectComponent,
+    ProjectMember,
+    SavedFilter,
+    Sprint,
+    SprintEvent,
+    Task,
+    TaskAttachment,
+    TaskChecklistItem,
+    TaskComment,
+    TaskLink,
+    User,
+)
 
 config = context.config
 config.set_main_option("sqlalchemy.url", settings.database_url)

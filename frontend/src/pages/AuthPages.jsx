@@ -9,7 +9,7 @@ function AuthShell({ title, subtitle, children, footer }) {
   return (
     <main className="auth-page">
       <div className="auth-side">
-        <div className="auth-brand"><span className="brand-icon">T</span> taskflow</div>
+        <div className="auth-brand"><span className="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 19.7 12.3 29 16l-9.3 3.7L16 29l-3.7-9.3L3 16l9.3-3.7L16 3Z" /><circle cx="24.8" cy="7.2" r="2.2" /></svg></span> Nexora</div>
         <div className="auth-pitch">
           <div className="eyebrow">YOUR TEAM, IN SYNC</div>
           <h1>Make good work<br /><span>happen together.</span></h1>
@@ -18,9 +18,6 @@ function AuthShell({ title, subtitle, children, footer }) {
             <div className="art-card art-card-back" />
             <div className="art-card art-card-front">
               <div className="art-line wide" /><div className="art-line" />
-              <div className="art-check">✓ <span>Design review</span></div>
-              <div className="art-check">✓ <span>Product launch</span></div>
-              <div className="art-progress"><span /></div>
             </div>
             <div className="art-orb" />
           </div>
@@ -33,7 +30,7 @@ function AuthShell({ title, subtitle, children, footer }) {
           {children}
           <div className="auth-switch">{footer}</div>
         </div>
-        <span className="auth-copyright">© 2026 Taskflow</span>
+        <span className="auth-copyright">© 2026 Nexora</span>
       </section>
     </main>
   );
@@ -66,7 +63,7 @@ export function LoginPage() {
     <AuthShell
       title="Welcome back"
       subtitle="Sign in to pick up where you left off."
-      footer={<>New to Taskflow? <Link to="/register">Create an account</Link></>}
+      footer={<>New to Nexora? <Link to="/register">Create an account</Link></>}
     >
       <Notice kind="success">{location.state?.message}</Notice>
       <Notice>{error}</Notice>

@@ -1,13 +1,40 @@
-from fastapi import APIRouter, Depends, Response, status
+from fastapi import APIRouter, Depends, Query, Response, status
 from sqlalchemy.orm import Session
 
 from app.api.dependencies import get_current_user
 from app.db.session import get_db
 from app.models import Project, User
-from app.schemas.schemas import MemberCreate, ProjectCreate, ProjectRead, ProjectUpdate, UserRead
-from app.services import project_service
+from app.schemas.schemas import (
+    ActivityRead,
+    MemberCreate,
+    ProjectCreate,
+    ProjectMetrics,
+    ProjectRead,
+    ProjectUpdate,
+    UserRead,
+)
+from app.services import collaboration_service, project_service
 
 router = APIRouter(prefix="/api/projects", tags=["projects"])
+
+
+@router.get("/{project_id}/metrics", response_model=ProjectMetrics)
+def get_project_metrics(
+    project_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> ProjectMetrics:
+    return project_service.get_project_metrics(project_id, current_user, db)
+
+
+@router.get("/{project_id}/activity", response_model=list[ActivityRead])
+def get_project_activity(
+    project_id: int,
+    limit: int = Query(default=30, ge=1, le=100),
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> list:
+    return collaboration_service.list_project_activity(project_id, limit, current_user, db)
 
 
 @router.post("", response_model=ProjectRead, status_code=status.HTTP_201_CREATED)

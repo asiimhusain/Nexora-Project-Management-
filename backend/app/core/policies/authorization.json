@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "default_effect": "deny",
+  "rules": [
+    {
+      "resource": "Project",
+      "actions": ["view_project", "create_task", "view_activity", "manage_sprints"],
+      "effect": "allow",
+      "when": {"truthy": {"field": "subject.is_member"}}
+    },
+    {
+      "resource": "Project",
+      "actions": ["update_project", "delete_project", "manage_members", "manage_components", "manage_workflow"],
+      "effect": "allow",
+      "when": {"eq": [{"field": "subject.id"}, {"field": "resource.owner_id"}]}
+    },
+    {
+      "resource": "Task",
+      "actions": ["view_task", "add_comment", "manage_checklist", "manage_attachments", "manage_task_links"],
+      "effect": "allow",
+      "when": {"truthy": {"field": "subject.is_member"}}
+    },
+    {
+      "resource": "Task",
+      "actions": ["update_task", "complete_task"],
+      "effect": "allow",
+      "when": {
+        "all": [
+          {"truthy": {"field": "subject.is_member"}},
+          {
+            "any": [
+              {"eq": [{"field": "subject.id"}, {"field": "resource.creator_id"}]},
+              {"eq": [{"field": "subject.id"}, {"field": "resource.assignee_id"}]}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": "Task",
+      "actions": ["delete_task"],
+      "effect": "allow",
+      "when": {
+        "all": [
+          {"eq": [{"field": "subject.id"}, {"field": "resource.project_owner_id"}]},
+          {"eq": [{"field": "resource.status"}, "Todo"]}
+        ]
+      }
+    },
+    {
+      "resource": "Task",
+      "actions": ["delete_attachment"],
+      "effect": "allow",
+      "when": {
+        "all": [
+          {"truthy": {"field": "subject.is_member"}},
+          {
+            "any": [
+              {"eq": [{"field": "subject.id"}, {"field": "proposed.uploader_id"}]},
+              {"eq": [{"field": "subject.id"}, {"field": "resource.project_owner_id"}]}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": "Notification",
+      "actions": ["view_notification", "update_notification"],
+      "effect": "allow",
+      "when": {
+        "all": [
+          {"truthy": {"field": "subject.is_member"}},
+          {"eq": [{"field": "subject.id"}, {"field": "resource.user_id"}]}
+        ]
+      }
+    },
+    {
+      "resource": "SavedFilter",
+      "actions": ["view_saved_filter", "update_saved_filter", "delete_saved_filter"],
+      "effect": "allow",
+      "when": {"eq": [{"field": "subject.id"}, {"field": "resource.user_id"}]}
+    }
+  ]
+}

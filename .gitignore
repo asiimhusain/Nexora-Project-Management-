@@ -1,4 +1,5 @@
 .env
+.env.*
 !.env.example
 __pycache__/
 *.py[cod]
@@ -12,6 +13,16 @@ frontend/dist/
 *.db
 *.sqlite
 *.sqlite3
+*.dump
+*.sql
+*.sql.gz
+*.backup
+*.zip
+*.token
+*.pem
+*.key
+*.p12
+*.pfx
 .idea/
 .vscode/
 Thumbs.db

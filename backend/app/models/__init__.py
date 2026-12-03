@@ -1,3 +1,35 @@
-from app.models.entities import AuthSession, Project, ProjectMember, Task, User
+from app.models.entities import (
+    AuthSession,
+    Notification,
+    Project,
+    ProjectActivity,
+    ProjectComponent,
+    ProjectMember,
+    SavedFilter,
+    Sprint,
+    SprintEvent,
+    Task,
+    TaskAttachment,
+    TaskChecklistItem,
+    TaskComment,
+    TaskLink,
+    User,
+)
 
-__all__ = ["AuthSession", "Project", "ProjectMember", "Task", "User"]
+__all__ = [
+    "AuthSession",
+    "Notification",
+    "Project",
+    "ProjectActivity",
+    "ProjectComponent",
+    "ProjectMember",
+    "SavedFilter",
+    "Sprint",
+    "SprintEvent",
+    "Task",
+    "TaskAttachment",
+    "TaskChecklistItem",
+    "TaskComment",
+    "TaskLink",
+    "User",
+]

@@ -1,9 +1,10 @@
 from datetime import datetime, timezone
 
+import jwt
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from jose import JWTError, jwt
-from sqlalchemy.orm import Session
+from sqlalchemy import select
+from sqlalchemy.orm import Session, joinedload
 
 from app.core.config import settings
 from app.db.session import get_db
@@ -32,10 +33,14 @@ def get_current_session(
         )
         user_id = int(payload["sub"])
         token_id = str(payload["jti"])
-    except (JWTError, KeyError, TypeError, ValueError):
+    except (jwt.InvalidTokenError, KeyError, TypeError, ValueError):
         raise unauthorized from None
 
-    session = db.get(AuthSession, token_id)
+    session = db.scalar(
+        select(AuthSession)
+        .options(joinedload(AuthSession.user))
+        .where(AuthSession.token_id == token_id)
+    )
     if session is None or session.revoked_at is not None:
         raise unauthorized
     expires_at = session.expires_at
@@ -50,9 +55,8 @@ def get_current_session(
 
 def get_current_user(
     session: AuthSession = Depends(get_current_session),
-    db: Session = Depends(get_db),
 ) -> User:
-    user = db.get(User, session.user_id)
+    user = session.user
     if user is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,

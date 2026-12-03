@@ -4,15 +4,18 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api.routes import auth, dashboard, projects, tasks
+from app.api.routes import agile, auth, dashboard, notifications, projects, tasks
 from app.core.config import settings
+from app.core.policy import load_policy
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
+load_policy(settings.authorization_policy_file)
+
 app = FastAPI(
-    title="Taskflow Project Management API",
-    description="Project and task management with centralized policy-based authorization.",
+    title="Nexora Project Workspace API",
+    description="Project management with centralized policy-based authorization and team collaboration.",
     version="1.0.0",
 )
 
@@ -27,7 +30,9 @@ app.add_middleware(
 app.include_router(auth.router)
 app.include_router(projects.router)
 app.include_router(tasks.router)
+app.include_router(agile.router)
 app.include_router(dashboard.router)
+app.include_router(notifications.router)
 
 
 @app.get("/health", tags=["system"])
