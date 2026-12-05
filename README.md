@@ -2,7 +2,7 @@
 
 Nexora is a responsive project workspace for planning, tracking, and coordinating team work. It combines familiar kanban and list workflows with PostgreSQL-backed projects, JWT authentication, and centralized policy-based access control (PBAC). It is a web app, not a native mobile application.
 
-###https://nexora-project-management-94ep.onrender.com
+https://nexora-project-management-94ep.onrender.com
 
 ## Features
 
